@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Nutrition — Local AI Chef</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    :root {
+      --bg: #f6f5f2;
+      --surface: #ffffff;
+      --text: #181816;
+      --muted: #6e6d68;
+      --border: #e6e4de;
+      --accent: #2c4a3e;
+      --accent-hover: #21382f;
+      --pill-bg: #efede8;
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 48px 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    header {
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin-top: 8px;
+      font-weight: 300;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      resize: vertical;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 15px;
+      background: #faf9f7;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: end;
+      margin-top: 20px;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .pill.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    select {
+      border: 1px solid var(--border);
+      background: #faf9f7;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .btn {
+      width: 100%;
+      margin-top: 22px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:hover { background: var(--accent-hover); }
+    .btn:active { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Output Card */
+    #resultCard { display: none; }
+
+    .recipe-output h3 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 22px;
+      font-weight: 500;
+      margin: 22px 0 8px;
+      color: var(--text);
+    }
+
+    .recipe-output h3:first-child { margin-top: 0; }
+    .recipe-output p { color: #363532; font-size: 15px; margin-bottom: 10px; }
+    .recipe-output ul, .recipe-output ol {
+      padding-left: 20px;
+      color: #363532;
+      font-size: 15px;
+    }
+    .recipe-output li { margin-bottom: 6px; }
+
+    .status {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 12px;
+      text-align: center;
+      display: none;
+    }
+
+    .error {
+      color: #9e2a2b;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .controls { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="eyebrow">Local AI · Chef &amp; Dietitian</div>
+      <h1>What’s in your kitchen?</h1>
+      <p class="subtitle">Balanced, flavorful recipes crafted locally on your machine with zero cloud calls.</p>
+    </header>
+
+    <section class="card">
+      <label for="ingredients">Ingredients you have</label>
+      <textarea id="ingredients" placeholder="e.g., chicken breast, spinach, cherry tomatoes, Greek yogurt, lemon, rice..."></textarea>
+
+      <div class="controls">
+        <div>
+          <label>Nutrition goal</label>
+          <div class="pills" id="goalPills">
+            <button type="button" class="pill active" data-value="Balanced Meal">Balanced</button>
+            <button type="button" class="pill" data-value="High Protein">High Protein</button>
+            <button type="button" class="pill" data-value="Low Calorie">Light</button>
+            <button type="button" class="pill" data-value="Heart Healthy">Heart Healthy</button>
+          </div>
+        </div>
+        <div>
+          <label for="timeLimit">Time</label>
+          <select id="timeLimit">
+            <option value="15 min">15 min</option>
+            <option value="30 min" selected>30 min</option>
+            <option value="45 min">45 min</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn" id="generateBtn">Craft Recipe</button>
+      <div class="status" id="statusMsg">Chef is planning your meal and checking nutrition…</div>
+    </section>
+
+    <section class="card recipe-output" id="resultCard"></section>
+  </main>
+
+  <script>
+    let selectedGoal = "Balanced Meal";
+
+    document.querySelectorAll(".pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        selectedGoal = pill.dataset.value;
+      });
+    });
+
+    const generateBtn = document.getElementById("generateBtn");
+    const statusMsg = document.getElementById("statusMsg");
+    const resultCard = document.getElementById("resultCard");
+
+    generateBtn.addEventListener("click", async () => {
+      const ingredients = document.getElementById("ingredients").value.trim();
+      const timeLimit = document.getElementById("timeLimit").value;
+
+      if (!ingredients) {
+        resultCard.style.display = "block";
+        resultCard.innerHTML = `<p class="error">Please enter a few ingredients first.</p>`;
+        return;
+      }
+
+      generateBtn.disabled = true;
+      statusMsg.style.display = "block";
+      resultCard.style.display = "none";
+
+      try {
+        const res = await fetch("/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ingredients, goal: selectedGoal, time_limit: timeLimit }),
+        });
+
+        const data = await res.json();
+        resultCard.style.display = "block";
+
+        if (!res.ok) {
+          resultCard.innerHTML = `<p class="error">${data.error || "Something went wrong."}</p>`;
+        } else {
+          resultCard.innerHTML = marked.parse(data.recipe);
+        }
+      } catch (err) {
+        resultCard.style.display = "block";
+        resultCard.innerHTML = `<p class="error">Network error. Make sure Flask and Ollama are running.</p>`;
+      } finally {
+        generateBtn.disabled = false;
+        statusMsg.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
