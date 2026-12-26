@@ -3,35 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atelier Nutrition — Local AI Chef</title>
+  <title>Brick &amp; Broth — Local AI Chef</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <style>
     :root {
-      --bg: #f6f5f2;
+      /* Minimalist Matte Brick Palette */
+      --baseplate: #f2f1ec;
+      --dot-color: #dcd9d0;
       --surface: #ffffff;
-      --text: #181816;
-      --muted: #6e6d68;
-      --border: #e6e4de;
-      --accent: #2c4a3e;
-      --accent-hover: #21382f;
-      --pill-bg: #efede8;
-      --radius: 20px;
+      --ink: #1d1d1b;
+      --muted: #6b6a65;
+
+      /* Food Brick Accents */
+      --crust: #d9a760;
+      --crust-side: #b6843d;
+      --cheese: #f2c94c;
+      --cheese-side: #cfa226;
+      --sauce: #dc4c3e;
+      --sauce-side: #a83328;
+      --pepperoni: #9e2a2b;
+      --pepperoni-side: #6f1a1b;
+      --pepper: #4fa15d;
+      --pepper-side: #347540;
+      --mozz: #faf8f2;
+      --mozz-side: #d8d4c8;
+      --onion: #e07a3c;
+      --onion-side: #b45a23;
+
+      --radius: 14px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* Subtle LEGO Baseplate Grid Background */
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      color: var(--ink);
+      background-color: var(--baseplate);
+      background-image: radial-gradient(var(--dot-color) 1.6px, transparent 1.6px);
+      background-size: 20px 20px;
       min-height: 100vh;
       padding: 48px 20px;
       display: flex;
       justify-content: center;
+      line-height: 1.55;
     }
 
     .container {
@@ -39,75 +57,111 @@
       max-width: 720px;
     }
 
+    /* ── HEADER ── */
     header {
-      margin-bottom: 36px;
+      margin-bottom: 28px;
+      transition: opacity 0.25s ease;
     }
 
-    .eyebrow {
+    .brick-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+      border-radius: 999px;
+      padding: 5px 14px;
       font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.1em;
+      font-weight: 700;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stud-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--sauce);
+      border: 1.5px solid var(--ink);
     }
 
     h1 {
-      font-family: 'Newsreader', Georgia, serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: clamp(32px, 5vw, 44px);
-      font-weight: 400;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
     }
 
     .subtitle {
       color: var(--muted);
       font-size: 15px;
       margin-top: 8px;
-      font-weight: 300;
     }
 
-    .card {
+    /* ── TACTILE BRICK CARD ── */
+    .brick-card {
+      position: relative;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 2px solid var(--ink);
       border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
-      margin-bottom: 24px;
+      box-shadow: 0 6px 0 var(--ink);
+      padding: 26px;
+      margin-bottom: 28px;
+    }
+
+    .card-studs {
+      display: flex;
+      gap: 10px;
+      position: absolute;
+      top: -10px;
+      left: 22px;
+    }
+
+    .card-studs span {
+      width: 22px;
+      height: 8px;
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-bottom: none;
+      border-radius: 4px 4px 0 0;
     }
 
     label {
       display: block;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 13px;
-      font-weight: 500;
-      color: var(--text);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       margin-bottom: 10px;
     }
 
     textarea {
       width: 100%;
-      min-height: 92px;
+      min-height: 96px;
       resize: vertical;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 14px;
       font-family: inherit;
       font-size: 15px;
-      background: #faf9f7;
-      color: var(--text);
+      background: #faf9f6;
+      color: var(--ink);
       outline: none;
-      transition: border-color 0.2s, background 0.2s;
+      transition: background 0.15s;
     }
 
     textarea:focus {
-      border-color: var(--accent);
-      background: var(--surface);
+      background: #ffffff;
     }
 
     .controls {
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 20px;
+      gap: 18px;
       align-items: end;
       margin-top: 20px;
     }
@@ -119,84 +173,299 @@
     }
 
     .pill {
-      border: 1px solid var(--border);
-      background: var(--pill-bg);
-      color: var(--muted);
+      border: 2px solid var(--ink);
+      background: #f5f4f0;
+      color: var(--ink);
       padding: 7px 14px;
-      border-radius: 999px;
+      border-radius: 8px;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 3px 0 var(--ink);
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
     }
 
+    .pill:hover { background: #eae8e0; }
+
     .pill.active {
-      background: var(--text);
-      color: #fff;
-      border-color: var(--text);
+      background: var(--cheese);
+      font-weight: 700;
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
     }
 
     select {
-      border: 1px solid var(--border);
-      background: #faf9f7;
+      border: 2px solid var(--ink);
+      background: #f5f4f0;
       padding: 8px 12px;
-      border-radius: 10px;
-      font-family: inherit;
+      border-radius: 8px;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 13px;
-      color: var(--text);
+      font-weight: 700;
+      box-shadow: 0 3px 0 var(--ink);
+      color: var(--ink);
+      cursor: pointer;
       outline: none;
     }
 
     .btn {
       width: 100%;
       margin-top: 22px;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
+      background: var(--sauce);
+      color: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
       padding: 14px 20px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
-    }
-
-    .btn:hover { background: var(--accent-hover); }
-    .btn:active { transform: scale(0.99); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    /* Output Card */
-    #resultCard { display: none; }
-
-    .recipe-output h3 {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 22px;
-      font-weight: 500;
-      margin: 22px 0 8px;
-      color: var(--text);
-    }
-
-    .recipe-output h3:first-child { margin-top: 0; }
-    .recipe-output p { color: #363532; font-size: 15px; margin-bottom: 10px; }
-    .recipe-output ul, .recipe-output ol {
-      padding-left: 20px;
-      color: #363532;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 0 var(--ink);
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
-    .recipe-output li { margin-bottom: 6px; }
 
-    .status {
+    .btn:hover:not(:disabled) { filter: brightness(1.05); }
+    .btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f5f4f0;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 13px;
-      color: var(--muted);
-      margin-top: 12px;
+      font-weight: 700;
+      box-shadow: 0 3px 0 var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+    }
+
+    .btn-secondary:hover { background: var(--cheese); }
+    .btn-secondary:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    /* ── VIEW STATES ── */
+    #loaderView {
+      display: none;
       text-align: center;
+      padding: 44px 24px 36px;
+    }
+
+    #resultView {
       display: none;
     }
 
-    .error {
-      color: #9e2a2b;
+    /* ── 3D ROTATING LEGO PIZZA SLICE LOADER ── */
+    .scene-3d {
+      width: 240px;
+      height: 220px;
+      margin: 0 auto 24px;
+      perspective: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pizza-rig {
+      position: relative;
+      width: 160px;
+      height: 160px;
+      transform-style: preserve-3d;
+      animation: orbitPizza 6.5s linear infinite;
+    }
+
+    @keyframes orbitPizza {
+      0%   { transform: rotateX(58deg) rotateZ(0deg); }
+      100% { transform: rotateX(58deg) rotateZ(360deg); }
+    }
+
+    /* Helper for 3D brick blocks */
+    .brick3d {
+      position: absolute;
+      transform-style: preserve-3d;
+      opacity: 0;
+      animation: dropBrick 4.4s cubic-bezier(0.22, 1.35, 0.36, 1) infinite;
+    }
+
+    @keyframes dropBrick {
+      0%   { opacity: 0; transform: translate3d(0, 0, calc(var(--z) + 55px)); }
+      12%  { opacity: 1; transform: translate3d(0, 0, var(--z)); }
+      74%  { opacity: 1; transform: translate3d(0, 0, var(--z)); }
+      86%  { opacity: 0; transform: translate3d(0, 0, calc(var(--z) + 18px)) scale(0.92); }
+      100% { opacity: 0; transform: translate3d(0, 0, calc(var(--z) + 55px)); }
+    }
+
+    .brick3d .face {
+      position: absolute;
+      border: 1.5px solid var(--ink);
+      box-sizing: border-box;
+    }
+
+    /* Base cheese slice plate layers (built back-to-front like a brick slice) */
+    .b-crust {
+      left: 20px; top: 8px; width: 120px; height: 22px;
+      --z: 0px; animation-delay: 0.0s;
+    }
+    .b-crust .top { width: 120px; height: 22px; background: var(--crust); transform: translateZ(16px); }
+    .b-crust .front { width: 120px; height: 16px; background: var(--crust-side); transform: rotateX(-90deg) translateZ(11px); top: 3px; }
+    .b-crust .back { width: 120px; height: 16px; background: var(--crust-side); transform: rotateX(90deg) translateZ(11px); top: 3px; }
+    .b-crust .left { width: 22px; height: 16px; background: var(--crust-side); transform: rotateY(-90deg) translateZ(11px); left: -11px; top: 3px; }
+    .b-crust .right { width: 22px; height: 16px; background: var(--crust-side); transform: rotateY(90deg) translateZ(109px); left: -11px; top: 3px; }
+
+    .b-cheese-1 {
+      left: 28px; top: 30px; width: 104px; height: 34px;
+      --z: 0px; animation-delay: 0.3s;
+    }
+    .b-cheese-1 .top { width: 104px; height: 34px; background: var(--cheese); transform: translateZ(12px); }
+    .b-cheese-1 .front { width: 104px; height: 12px; background: var(--cheese-side); transform: rotateX(-90deg) translateZ(28px); top: 0; }
+    .b-cheese-1 .left { width: 34px; height: 12px; background: var(--cheese-side); transform: rotateY(-90deg) translateZ(17px); left: -17px; top: 11px; }
+    .b-cheese-1 .right { width: 34px; height: 12px; background: var(--cheese-side); transform: rotateY(90deg) translateZ(87px); left: -17px; top: 11px; }
+
+    .b-cheese-2 {
+      left: 42px; top: 64px; width: 76px; height: 36px;
+      --z: 0px; animation-delay: 0.55s;
+    }
+    .b-cheese-2 .top { width: 76px; height: 36px; background: var(--cheese); transform: translateZ(12px); }
+    .b-cheese-2 .front { width: 76px; height: 12px; background: var(--cheese-side); transform: rotateX(-90deg) translateZ(30px); top: 0; }
+    .b-cheese-2 .left { width: 36px; height: 12px; background: var(--cheese-side); transform: rotateY(-90deg) translateZ(18px); left: -18px; top: 12px; }
+    .b-cheese-2 .right { width: 36px; height: 12px; background: var(--cheese-side); transform: rotateY(90deg) translateZ(58px); left: -18px; top: 12px; }
+
+    .b-cheese-3 {
+      left: 58px; top: 100px; width: 44px; height: 34px;
+      --z: 0px; animation-delay: 0.8s;
+    }
+    .b-cheese-3 .top { width: 44px; height: 34px; background: var(--cheese); transform: translateZ(12px); }
+    .b-cheese-3 .front { width: 44px; height: 12px; background: var(--cheese-side); transform: rotateX(-90deg) translateZ(28px); top: 0; }
+    .b-cheese-3 .left { width: 34px; height: 12px; background: var(--cheese-side); transform: rotateY(-90deg) translateZ(17px); left: -17px; top: 11px; }
+    .b-cheese-3 .right { width: 34px; height: 12px; background: var(--cheese-side); transform: rotateY(90deg) translateZ(27px); left: -17px; top: 11px; }
+
+    .b-cheese-tip {
+      left: 69px; top: 134px; width: 22px; height: 20px;
+      --z: 0px; animation-delay: 1.05s;
+    }
+    .b-cheese-tip .top { width: 22px; height: 20px; background: var(--cheese); transform: translateZ(12px); }
+    .b-cheese-tip .front { width: 22px; height: 12px; background: var(--cheese-side); transform: rotateX(-90deg) translateZ(14px); top: 0; }
+    .b-cheese-tip .left { width: 20px; height: 12px; background: var(--cheese-side); transform: rotateY(-90deg) translateZ(10px); left: -10px; top: 4px; }
+    .b-cheese-tip .right { width: 20px; height: 12px; background: var(--cheese-side); transform: rotateY(90deg) translateZ(12px); left: -10px; top: 4px; }
+
+    /* Toppings snapping on top */
+    .b-pep-1 { left: 40px; top: 38px; width: 28px; height: 28px; --z: 12px; animation-delay: 1.35s; }
+    .b-pep-1 .top { width: 28px; height: 28px; border-radius: 50%; background: var(--pepperoni); transform: translateZ(9px); }
+    .b-pep-1 .side { width: 28px; height: 28px; border-radius: 50%; background: var(--pepperoni-side); transform: translateZ(1px); }
+
+    .b-pep-2 { left: 72px; top: 76px; width: 26px; height: 26px; --z: 12px; animation-delay: 1.6s; }
+    .b-pep-2 .top { width: 26px; height: 26px; border-radius: 50%; background: var(--pepperoni); transform: translateZ(9px); }
+    .b-pep-2 .side { width: 26px; height: 26px; border-radius: 50%; background: var(--pepperoni-side); transform: translateZ(1px); }
+
+    .b-pepper-strip { left: 78px; top: 42px; width: 38px; height: 12px; --z: 12px; animation-delay: 1.85s; }
+    .b-pepper-strip .top { width: 38px; height: 12px; background: var(--pepper); transform: translateZ(10px); }
+    .b-pepper-strip .front { width: 38px; height: 10px; background: var(--pepper-side); transform: rotateX(-90deg) translateZ(7px); top: 0; }
+
+    .b-mozz-1 { left: 96px; top: 60px; width: 14px; height: 14px; --z: 12px; animation-delay: 2.05s; }
+    .b-mozz-1 .top { width: 14px; height: 14px; border-radius: 50%; background: var(--mozz); transform: translateZ(10px); }
+    .b-mozz-1 .side { width: 14px; height: 14px; border-radius: 50%; background: var(--mozz-side); transform: translateZ(2px); }
+
+    .b-mozz-2 { left: 48px; top: 76px; width: 14px; height: 14px; --z: 12px; animation-delay: 2.2s; }
+    .b-mozz-2 .top { width: 14px; height: 14px; border-radius: 50%; background: var(--mozz); transform: translateZ(10px); }
+    .b-mozz-2 .side { width: 14px; height: 14px; border-radius: 50%; background: var(--mozz-side); transform: translateZ(2px); }
+
+    .b-onion { left: 68px; top: 112px; width: 16px; height: 16px; --z: 12px; animation-delay: 2.35s; }
+    .b-onion .top { width: 16px; height: 16px; border-radius: 4px; background: var(--onion); transform: translateZ(9px); }
+    .b-onion .front { width: 16px; height: 9px; background: var(--onion-side); transform: rotateX(-90deg) translateZ(11px); top: 0; }
+
+    /* Studs baked onto the top faces */
+    .stud-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+    }
+    .stud-row i {
+      display: block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1.2px solid var(--ink);
+      background: rgba(255,255,255,0.28);
+    }
+
+    .loader-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .loader-sub {
+      color: var(--muted);
       font-size: 14px;
+      margin-top: 6px;
+    }
+
+    /* ── STANDALONE RECIPE OUTPUT ── */
+    .result-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .result-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .recipe-output h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 22px 0 8px;
+      display: inline-block;
+      background: #f5f4f0;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      padding: 2px 10px;
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .recipe-output h3:first-child { margin-top: 0; }
+    .recipe-output p { margin-bottom: 10px; font-size: 15px; }
+    .recipe-output ul, .recipe-output ol { padding-left: 22px; font-size: 15px; }
+    .recipe-output li { margin-bottom: 6px; }
+
+    .result-footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 2px dashed var(--dot-color);
+      display: flex;
+      justify-content: center;
+    }
+
+    .error {
+      color: var(--sauce);
+      font-weight: 700;
     }
 
     @media (max-width: 600px) {
@@ -206,19 +475,26 @@
 </head>
 <body>
   <main class="container">
-    <header>
-      <div class="eyebrow">Local AI · Chef &amp; Dietitian</div>
-      <h1>What’s in your kitchen?</h1>
-      <p class="subtitle">Balanced, flavorful recipes crafted locally on your machine with zero cloud calls.</p>
+    <!-- Upper Title & Subtitle (stays visible on Home & Loading; hides on Standalone Output) -->
+    <header id="pageHeader">
+      <div class="brick-badge">
+        <span class="stud-dot"></span>
+        KAON AI
+      </div>
+      <h1>Snap your meal together.</h1>
+      <p class="subtitle">Drop in your ingredients and let your local LLM assemble a balanced recipe brick by brick.</p>
     </header>
 
-    <section class="card">
-      <label for="ingredients">Ingredients you have</label>
+    <!-- 1. HOME / INPUT VIEW -->
+    <section class="brick-card" id="inputView">
+      <div class="card-studs"><span></span><span></span><span></span></div>
+
+      <label for="ingredients">1. LIST UR INGREDIENTS</label>
       <textarea id="ingredients" placeholder="e.g., chicken breast, spinach, cherry tomatoes, Greek yogurt, lemon, rice..."></textarea>
 
       <div class="controls">
         <div>
-          <label>Nutrition goal</label>
+          <label>2. Nutrition Goal</label>
           <div class="pills" id="goalPills">
             <button type="button" class="pill active" data-value="Balanced Meal">Balanced</button>
             <button type="button" class="pill" data-value="High Protein">High Protein</button>
@@ -227,7 +503,7 @@
           </div>
         </div>
         <div>
-          <label for="timeLimit">Time</label>
+          <label for="timeLimit">3. Cook Time</label>
           <select id="timeLimit">
             <option value="15 min">15 min</option>
             <option value="30 min" selected>30 min</option>
@@ -236,11 +512,105 @@
         </div>
       </div>
 
-      <button class="btn" id="generateBtn">Craft Recipe</button>
-      <div class="status" id="statusMsg">Chef is planning your meal and checking nutrition…</div>
+      <button class="btn" id="generateBtn">Build Recipe</button>
     </section>
 
-    <section class="card recipe-output" id="resultCard"></section>
+    <!-- 2. FULL-AREA 3D ROTATING PIZZA BRICK LOADER -->
+    <section class="brick-card" id="loaderView" aria-live="polite">
+      <div class="card-studs"><span></span><span></span></div>
+
+      <div class="scene-3d" aria-hidden="true">
+        <div class="pizza-rig">
+          <!-- Crust -->
+          <div class="brick3d b-crust">
+            <div class="face top"><div class="stud-row"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="face front"></div>
+            <div class="face back"></div>
+            <div class="face left"></div>
+            <div class="face right"></div>
+          </div>
+
+          <!-- Cheese Slice Layers -->
+          <div class="brick3d b-cheese-1">
+            <div class="face top"><div class="stud-row"><i></i><i></i><i></i><i></i></div></div>
+            <div class="face front"></div>
+            <div class="face left"></div>
+            <div class="face right"></div>
+          </div>
+          <div class="brick3d b-cheese-2">
+            <div class="face top"><div class="stud-row"><i></i><i></i><i></i></div></div>
+            <div class="face front"></div>
+            <div class="face left"></div>
+            <div class="face right"></div>
+          </div>
+          <div class="brick3d b-cheese-3">
+            <div class="face top"><div class="stud-row"><i></i><i></i></div></div>
+            <div class="face front"></div>
+            <div class="face left"></div>
+            <div class="face right"></div>
+          </div>
+          <div class="brick3d b-cheese-tip">
+            <div class="face top"><div class="stud-row"><i></i></div></div>
+            <div class="face front"></div>
+            <div class="face left"></div>
+            <div class="face right"></div>
+          </div>
+
+          <!-- Pepperoni Discs -->
+          <div class="brick3d b-pep-1">
+            <div class="face side"></div>
+            <div class="face top"><div class="stud-row"><i></i></div></div>
+          </div>
+          <div class="brick3d b-pep-2">
+            <div class="face side"></div>
+            <div class="face top"><div class="stud-row"><i></i></div></div>
+          </div>
+
+          <!-- Bell Pepper Strip -->
+          <div class="brick3d b-pepper-strip">
+            <div class="face top"><div class="stud-row"><i></i><i></i></div></div>
+            <div class="face front"></div>
+          </div>
+
+          <!-- Mozzarella & Onion Studs -->
+          <div class="brick3d b-mozz-1">
+            <div class="face side"></div>
+            <div class="face top"></div>
+          </div>
+          <div class="brick3d b-mozz-2">
+            <div class="face side"></div>
+            <div class="face top"></div>
+          </div>
+          <div class="brick3d b-onion">
+            <div class="face front"></div>
+            <div class="face top"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="loader-title" id="loaderText">Sorting your ingredient bricks…</div>
+      <div class="loader-sub">Balancing flavors, macros, and cook time locally</div>
+    </section>
+
+    <!-- 3. STANDALONE RECIPE OUTPUT VIEW -->
+    <section id="resultView">
+      <div class="result-topbar">
+        <div class="result-tag">
+          <span class="stud-dot"></span>
+          KAON AI
+        </div>
+        <button type="button" class="btn-secondary" id="backHomeTop">← Back Home</button>
+      </div>
+
+      <div class="brick-card recipe-output">
+        <div class="card-studs"><span></span><span></span><span></span></div>
+        <div id="recipeContent"></div>
+
+        <div class="result-footer">
+          <button type="button" class="btn-secondary" id="backHomeBottom">← Back Home</button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script>
@@ -254,23 +624,58 @@
       });
     });
 
+    const pageHeader = document.getElementById("pageHeader");
+    const inputView = document.getElementById("inputView");
+    const loaderView = document.getElementById("loaderView");
+    const loaderText = document.getElementById("loaderText");
+    const resultView = document.getElementById("resultView");
+    const recipeContent = document.getElementById("recipeContent");
     const generateBtn = document.getElementById("generateBtn");
-    const statusMsg = document.getElementById("statusMsg");
-    const resultCard = document.getElementById("resultCard");
+
+    const loadingSteps = [
+      "Sorting your ingredient bricks…",
+      "Stacking flavors & aromatics…",
+      "Checking calories & protein…",
+      "Plating your final recipe…"
+    ];
+
+    function showHome() {
+      resultView.style.display = "none";
+      loaderView.style.display = "none";
+      pageHeader.style.display = "block";
+      inputView.style.display = "block";
+      generateBtn.disabled = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("backHomeTop").addEventListener("click", showHome);
+    document.getElementById("backHomeBottom").addEventListener("click", showHome);
 
     generateBtn.addEventListener("click", async () => {
       const ingredients = document.getElementById("ingredients").value.trim();
       const timeLimit = document.getElementById("timeLimit").value;
 
       if (!ingredients) {
-        resultCard.style.display = "block";
-        resultCard.innerHTML = `<p class="error">Please enter a few ingredients first.</p>`;
+        pageHeader.style.display = "none";
+        inputView.style.display = "none";
+        resultView.style.display = "block";
+        recipeContent.innerHTML = `<p class="error">Please add at least one ingredient brick first.</p>`;
         return;
       }
 
+      // Show only the header + 3D loader
       generateBtn.disabled = true;
-      statusMsg.style.display = "block";
-      resultCard.style.display = "none";
+      inputView.style.display = "none";
+      resultView.style.display = "none";
+      pageHeader.style.display = "block";
+      loaderView.style.display = "block";
+
+      let stepIndex = 0;
+      loaderText.textContent = loadingSteps[0];
+      const textTimer = setInterval(() => {
+        stepIndex = (stepIndex + 1) % loadingSteps.length;
+        loaderText.textContent = loadingSteps[stepIndex];
+      }, 1100);
 
       try {
         const res = await fetch("/generate", {
@@ -280,19 +685,26 @@
         });
 
         const data = await res.json();
-        resultCard.style.display = "block";
+
+        // Hide header & loader, show standalone recipe view
+        pageHeader.style.display = "none";
+        loaderView.style.display = "none";
+        resultView.style.display = "block";
 
         if (!res.ok) {
-          resultCard.innerHTML = `<p class="error">${data.error || "Something went wrong."}</p>`;
+          recipeContent.innerHTML = `<p class="error">${data.error || "Something went wrong."}</p>`;
         } else {
-          resultCard.innerHTML = marked.parse(data.recipe);
+          recipeContent.innerHTML = marked.parse(data.recipe);
         }
+        window.scrollTo({ top: 0, behavior: "smooth" });
       } catch (err) {
-        resultCard.style.display = "block";
-        resultCard.innerHTML = `<p class="error">Network error. Make sure Flask and Ollama are running.</p>`;
+        pageHeader.style.display = "none";
+        loaderView.style.display = "none";
+        resultView.style.display = "block";
+        recipeContent.innerHTML = `<p class="error">Could not reach Flask or Ollama. Make sure both are running.</p>`;
       } finally {
+        clearInterval(textTimer);
         generateBtn.disabled = false;
-        statusMsg.style.display = "none";
       }
     });
   </script>
